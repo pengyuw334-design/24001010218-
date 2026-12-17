@@ -1,0 +1,203 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-12-03 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>插画交流网站 [pixiv] · 王鹏宇</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <!-- 原版 Pixiv 横向彩色标签条 -->
+        <div class="wang_tag_ribbon_wrap">
+          <div class="wang_tag_ribbon" id="wang_tag_ribbon">
+            <div class="wang_skeleton" style="width:110px;height:36px;"></div>
+            <div class="wang_skeleton" style="width:110px;height:36px;"></div>
+            <div class="wang_skeleton" style="width:110px;height:36px;"></div>
+          </div>
+        </div>
+
+        <!-- 原版 Pixiv 分类选项卡：首页 / 插画 / 漫画 / 小说 / 动图 / 概念设定 -->
+        <div class="wang_tab_bar">
+          <div class="wang_tabs_list" id="wang_home_tabs">
+            <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-cat="全部">首页</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="插画">插画</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="漫画">漫画</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="小说封面">小说</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="动图">动图</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="概念设定">概念设定</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <select id="wang_home_sort_select" class="wang_form_control" style="width:auto;padding:5px 10px;font-size:12px;">
+              <option value="likes">综合推荐</option>
+              <option value="newest">最新发布</option>
+              <option value="views">最多浏览</option>
+              <option value="bookmarks">最多收藏</option>
+            </select>
+            <a href="./discover.html" class="wang_btn wang_btn_ghost wang_btn_sm">发现广场</a>
+          </div>
+        </div>
+
+        <!-- Section 1: 推荐作品（Pixiv 6列紧凑平方卡片） -->
+        <section>
+          <div class="wang_section_header" style="margin-top:8px;">
+            <h2 class="wang_section_title">推荐作品</h2>
+            <a href="./discover.html" class="wang_section_more">查看全部 <i class="wang_iconfont wang_icon_arrow_right"></i></a>
+          </div>
+          <div class="wang_artwork_grid" id="wang_home_artwork_grid">
+            <div class="wang_skeleton" style="height:210px;"></div>
+            <div class="wang_skeleton" style="height:210px;"></div>
+            <div class="wang_skeleton" style="height:210px;"></div>
+            <div class="wang_skeleton" style="height:210px;"></div>
+            <div class="wang_skeleton" style="height:210px;"></div>
+            <div class="wang_skeleton" style="height:210px;"></div>
+          </div>
+        </section>
+
+        <!-- Section 2: 每日排行榜（对应原网页“12月2日的排行榜”） -->
+        <section>
+          <div class="wang_section_header" style="align-items:flex-end;">
+            <div>
+              <div class="wang_section_subtitle">每日排行榜</div>
+              <h2 class="wang_section_title">今日人气作品排行榜</h2>
+            </div>
+            <a href="./ranking.html" class="wang_section_more">查看全部</a>
+          </div>
+          <div class="wang_artwork_grid wang_artwork_grid_5" id="wang_home_ranking_grid">
+            <div class="wang_skeleton" style="height:240px;"></div>
+            <div class="wang_skeleton" style="height:240px;"></div>
+            <div class="wang_skeleton" style="height:240px;"></div>
+            <div class="wang_skeleton" style="height:240px;"></div>
+            <div class="wang_skeleton" style="height:240px;"></div>
+          </div>
+        </section>
+
+        <!-- Section 3: pixivision的最新文章（特辑横幅轮播 + Canvas 粒子） -->
+        <section>
+          <div class="wang_section_header">
+            <h2 class="wang_section_title">pixivision的最新文章 · 企划特辑</h2>
+            <a href="./discover.html" class="wang_section_more">查看全部</a>
+          </div>
+          <div class="wang_hero_section" id="wang_hero_carousel" style="margin-top:0;">
+            <canvas class="wang_hero_canvas" id="wang_hero_canvas"></canvas>
+            <div class="wang_carousel_track" id="wang_carousel_track">
+              <div class="wang_carousel_slide">
+                <img src="./images/banners/wang_banner_01.jpg" alt="Pixiv 精选特辑">
+                <div class="wang_carousel_overlay"></div>
+                <div class="wang_carousel_content">
+                  <span class="wang_carousel_badge"><i class="wang_iconfont wang_icon_sparkle"></i> pixivision 特辑</span>
+                  <h1 class="wang_carousel_title">Pixiv 人气插画光影精选</h1>
+                  <p class="wang_carousel_desc">集结站内高赞原创风景与角色插画，实时对接 Pixiv 镜像源。</p>
+                  <a href="./discover.html" class="wang_btn wang_btn_primary wang_btn_sm wang_trans_btn">阅读特辑</a>
+                </div>
+              </div>
+              <div class="wang_carousel_slide">
+                <img src="./images/banners/wang_banner_02.jpg" alt="精选新作">
+                <div class="wang_carousel_overlay"></div>
+                <div class="wang_carousel_content">
+                  <span class="wang_carousel_badge" style="background:#ff4060;"><i class="wang_iconfont wang_icon_fire"></i> 精选新作</span>
+                  <h2 class="wang_carousel_title">制服与日常少女插画精选</h2>
+                  <p class="wang_carousel_desc">探索 Pixiv 每日人气榜单高赞佳作，实时高清浏览。</p>
+                  <a href="./detail.html?id=1" class="wang_btn wang_btn_primary wang_btn_sm wang_trans_btn">查看作品详情</a>
+                </div>
+              </div>
+              <div class="wang_carousel_slide">
+                <img src="./images/banners/wang_banner_03.jpg" alt="热门企划">
+                <div class="wang_carousel_overlay"></div>
+                <div class="wang_carousel_content">
+                  <span class="wang_carousel_badge" style="background:#9b5de5;"><i class="wang_iconfont wang_icon_palette"></i> 热门企划</span>
+                  <h2 class="wang_carousel_title">日野森雫诞生祭 2026 · 人气视觉</h2>
+                  <p class="wang_carousel_desc">汇集高人气虚拟偶像与同人创作企划，点击标签直达灵感库。</p>
+                  <a href="./search.html" class="wang_btn wang_btn_primary wang_btn_sm wang_trans_btn">浏览标签作品</a>
+                </div>
+              </div>
+              <div class="wang_carousel_slide">
+                <img src="./images/banners/wang_banner_04.jpg" alt="和风专栏">
+                <div class="wang_carousel_overlay"></div>
+                <div class="wang_carousel_content">
+                  <span class="wang_carousel_badge" style="background:#e63946;"><i class="wang_iconfont wang_icon_award"></i> 热门专栏</span>
+                  <h2 class="wang_carousel_title">極楽鳥花 · 和风锦绣视觉大赏</h2>
+                  <p class="wang_carousel_desc">传统和服纹样与现代二次元构图结合的视觉艺术精选。</p>
+                  <a href="./detail.html?id=20" class="wang_btn wang_btn_primary wang_btn_sm wang_trans_btn">进入赏析页</a>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="wang_carousel_arrow wang_carousel_prev" id="wang_carousel_prev" title="上一张"></button>
+            <button type="button" class="wang_carousel_arrow wang_carousel_next" id="wang_carousel_next" title="下一张"></button>
+            <div class="wang_carousel_dots" id="wang_carousel_dots"></div>
+          </div>
+        </section>
+
+        <!-- Section 4: 人气标签（6列竖版封面卡） -->
+        <section>
+          <div class="wang_section_header">
+            <h2 class="wang_section_title">人气标签</h2>
+            <a href="./search.html" class="wang_section_more">探索全部标签</a>
+          </div>
+          <div class="wang_popular_tags_grid" id="wang_popular_tags_grid"></div>
+        </section>
+
+        <!-- Section 5: 推荐用户（Pixiv 原版 3 连缩略图画师推荐卡片） -->
+        <section>
+          <div class="wang_section_header">
+            <h2 class="wang_section_title">推荐用户</h2>
+            <a href="./creators.html" class="wang_section_more">查看全部</a>
+          </div>
+          <div class="wang_creators_grid" id="wang_home_creators_grid"></div>
+        </section>
+
+        <!-- Section 6: 本站的最新作品 -->
+        <section>
+          <div class="wang_section_header">
+            <h2 class="wang_section_title">本站的最新作品</h2>
+            <a href="./ranking.html?mode=rookie" class="wang_section_more">更多新作</a>
+          </div>
+          <div class="wang_artwork_grid" id="wang_home_latest_grid"></div>
+        </section>
+
+        <!-- 全站功能直达入口（保障非 detail 页面均有入口链接） -->
+        <section style="margin-top:34px;background:var(--wang-surface2);border-radius:10px;padding:16px 20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+            <span style="font-size:13px;font-weight:700;color:var(--wang-text-sub);">
+              <i class="wang_iconfont wang_icon_grid" style="color:var(--wang-primary);"></i> 站内功能页面导航：
+            </span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="./index.html" class="wang_btn wang_btn_primary wang_btn_sm">首页</a>
+              <a href="./discover.html" class="wang_btn wang_btn_outline wang_btn_sm">插画广场</a>
+              <a href="./ai_search.html" class="wang_btn wang_btn_outline wang_btn_sm">AI 灵感搜图</a>
+              <a href="./ranking.html" class="wang_btn wang_btn_outline wang_btn_sm">作品排行榜</a>
+              <a href="./mirror.html" class="wang_btn wang_btn_outline wang_btn_sm">Pixiv 镜像直连站</a>
+              <a href="./search.html" class="wang_btn wang_btn_outline wang_btn_sm">标签搜索</a>
+              <a href="./creators.html" class="wang_btn wang_btn_outline wang_btn_sm">推荐画师</a>
+              <a href="./submit.html" class="wang_btn wang_btn_outline wang_btn_sm">投稿发布</a>
+              <a href="./profile.html" class="wang_btn wang_btn_outline wang_btn_sm">个人中心</a>
+              <a href="./login.html" class="wang_btn wang_btn_outline wang_btn_sm">登录页</a>
+              <a href="./register.html" class="wang_btn wang_btn_outline wang_btn_sm">注册页</a>
+              <a href="./admin_login.html" class="wang_btn wang_btn_ghost wang_btn_sm">后台登录</a>
+              <a href="./admin.html" class="wang_btn wang_btn_ghost wang_btn_sm">后台控制台</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_canvas.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_home.js"></script>
+</body>
+</html>

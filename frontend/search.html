@@ -1,0 +1,69 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标签与关键词搜索 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <section style="background:#fff;border:1px solid var(--wang-border);border-radius:18px;padding:24px 28px;margin-bottom:24px;">
+          <h1 class="wang_section_title" style="margin-bottom:14px;"><i class="wang_iconfont wang_icon_search"></i> 作品关键词与标签云探索</h1>
+          <form id="wang_search_page_form" style="display:flex;gap:12px;margin-bottom:16px;">
+            <input type="text" id="wang_search_kw" class="wang_form_control" placeholder="输入作品名、简介关键词或画风，例如：夜樱、极光、机甲..." style="flex:1;">
+            <select id="wang_search_cat" class="wang_form_control" style="width:160px;">
+              <option value="全部">全部分类</option>
+              <option value="插画">插画</option>
+              <option value="漫画">漫画</option>
+              <option value="动图">动图</option>
+              <option value="小说封面">小说封面</option>
+              <option value="概念设定">概念设定</option>
+            </select>
+            <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn">
+              <i class="wang_iconfont wang_icon_search"></i> 立即搜索
+            </button>
+          </form>
+
+          <div style="margin-bottom:14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--wang-text-muted);margin-bottom:8px;">
+              <i class="wang_iconfont wang_icon_history"></i> 本地搜索历史（点击快速检索）：
+            </div>
+            <div id="wang_search_hist_list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--wang-text-muted);margin-bottom:8px;">
+              <i class="wang_iconfont wang_icon_tag"></i> 全站热门创作标签云（20 个数据库标签）：
+            </div>
+            <div id="wang_search_tag_cloud" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+        </section>
+
+        <div class="wang_section_header">
+          <h2 class="wang_section_title" id="wang_search_result_heading"><i class="wang_iconfont wang_icon_image"></i> 搜索结果</h2>
+          <span id="wang_search_count_badge" class="wang_role_badge">0 件作品</span>
+        </div>
+
+        <div class="wang_artwork_grid" id="wang_search_results_grid"></div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_search.js"></script>
+</body>
+</html>

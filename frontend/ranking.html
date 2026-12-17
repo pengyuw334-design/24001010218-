@@ -1,0 +1,56 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品排行榜 · 今日/本周/本月榜 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <div style="background:linear-gradient(120deg,#0f172a 0%,#0066cc 100%);border-radius:18px;padding:28px 34px;color:#fff;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.18);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;">
+              <i class="wang_iconfont wang_icon_ranking"></i> pixiv 综合热度榜
+            </div>
+            <h1 style="font-size:28px;font-weight:800;">插画与二次元创作综合排行榜</h1>
+            <p style="font-size:13px;opacity:0.86;margin-top:6px;">根据作品点赞、收藏、浏览与新作发布时间实时计算排名</p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;opacity:0.75;">榜单更新日期</div>
+            <div style="font-size:20px;font-weight:800;">2026-11-30</div>
+          </div>
+        </div>
+
+        <div class="wang_tab_bar">
+          <div class="wang_tabs_list" id="wang_ranking_tabs">
+            <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-mode="daily">今日热门榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mode="weekly">本周收藏榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mode="monthly">本月浏览总榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mode="rookie">新锐最新榜</button>
+          </div>
+          <span id="wang_ranking_mode_desc" style="font-size:13px;color:var(--wang-text-muted);">按综合点赞人气排序</span>
+        </div>
+
+        <div class="wang_artwork_grid" id="wang_ranking_grid"></div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_ranking.js"></script>
+</body>
+</html>

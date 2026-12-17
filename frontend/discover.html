@@ -1,0 +1,92 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发现广场 · 作品分类列表 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <div class="wang_section_header" style="margin-top:4px;">
+          <div>
+            <h1 class="wang_section_title"><i class="wang_iconfont wang_icon_discover"></i> 发现与作品栏目广场</h1>
+            <p id="wang_discover_source_desc" style="font-size:13px;color:var(--wang-text-muted);margin-top:4px;">按作品分类、绘画流派、画幅比例与人气维度自由筛选</p>
+          </div>
+          <span id="wang_discover_total_badge" class="wang_role_badge">加载中...</span>
+        </div>
+
+        <div class="wang_tab_bar">
+          <div class="wang_tabs_list" id="wang_discover_tabs">
+            <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-cat="全部">全部作品</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="插画">插画</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="漫画">漫画</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="动图">动图</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="小说封面">小说封面</button>
+            <button type="button" class="wang_tab_btn" data-wang-cat="概念设定">概念设定</button>
+          </div>
+        </div>
+
+        <div class="wang_filter_panel">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <i class="wang_iconfont wang_icon_filter" style="color:var(--wang-primary);"></i>
+            <span style="font-size:13px;font-weight:700;">绘画风格：</span>
+            <select id="wang_disc_style" class="wang_form_control" style="width:auto;padding:7px 12px;">
+              <option value="全部">全部风格</option>
+              <option value="日系厚涂">日系厚涂</option>
+              <option value="赛博朋克">赛博朋克</option>
+              <option value="水彩轻透">水彩轻透</option>
+              <option value="古风国潮">古风国潮</option>
+              <option value="赛璐璐">赛璐璐</option>
+              <option value="像素治愈">像素治愈</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:13px;font-weight:700;">画幅比例：</span>
+            <select id="wang_disc_orient" class="wang_form_control" style="width:auto;padding:7px 12px;">
+              <option value="全部">全部比例</option>
+              <option value="landscape">横版宽屏 (Landscape)</option>
+              <option value="portrait">竖版人像 (Portrait)</option>
+              <option value="square">正方形 (Square)</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:13px;font-weight:700;">排序方式：</span>
+            <select id="wang_disc_sort" class="wang_form_control" style="width:auto;padding:7px 12px;">
+              <option value="likes">点赞最多</option>
+              <option value="newest">最新发布</option>
+              <option value="views">浏览最高</option>
+              <option value="bookmarks">收藏最多</option>
+            </select>
+          </div>
+
+          <button type="button" class="wang_btn wang_btn_ghost wang_btn_sm" id="wang_disc_reset_btn" style="margin-left:auto;">
+            <i class="wang_iconfont wang_icon_refresh"></i> 重置筛选
+          </button>
+        </div>
+
+        <div class="wang_artwork_grid" id="wang_discover_grid"></div>
+        <div class="wang_pagination" id="wang_discover_pagination"></div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_discover.js"></script>
+</body>
+</html>

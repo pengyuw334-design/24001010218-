@@ -1,0 +1,9 @@
+~$*.docx
+~$*.doc
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+node_modules/
+*.mp4

@@ -1,0 +1,83 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册新账号 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <main class="wang_auth_page">
+    <canvas class="wang_auth_canvas" id="wang_auth_canvas"></canvas>
+
+    <div class="wang_auth_card wang_anim_enter" style="width:470px;">
+      <div style="text-align:center;margin-bottom:20px;">
+        <a href="./index.html" style="display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">
+          <img src="./images/wang_pixiv_logo.svg" alt="pixiv" width="108" height="44">
+        </a>
+        <p style="font-size:13px;color:var(--wang-text-sub);">加入插画创作社区 · 注册新账号</p>
+      </div>
+
+      <form id="wang_register_form" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="wang_form_group">
+            <label class="wang_form_label" for="wang_reg_username">登录用户名 *</label>
+            <input type="text" id="wang_reg_username" class="wang_form_control" placeholder="3~20位字母数字下划线" required>
+            <div class="wang_form_error" id="wang_err_reg_username"></div>
+          </div>
+          <div class="wang_form_group">
+            <label class="wang_form_label" for="wang_reg_nickname">展示昵称 *</label>
+            <input type="text" id="wang_reg_nickname" class="wang_form_control" placeholder="如：樱井绘梦" required>
+            <div class="wang_form_error" id="wang_err_reg_nickname"></div>
+          </div>
+        </div>
+
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_reg_email">电子邮箱 *</label>
+          <input type="email" id="wang_reg_email" class="wang_form_control" placeholder="name@example.com" required>
+          <div class="wang_form_error" id="wang_err_reg_email"></div>
+        </div>
+
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_reg_role">账号身份</label>
+          <select id="wang_reg_role" class="wang_form_control">
+            <option value="creator">插画创作者 (可投稿发布作品)</option>
+            <option value="member">灵感浏览用户 (收藏与评论)</option>
+          </select>
+        </div>
+
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_reg_password">设置密码 *</label>
+          <input type="password" id="wang_reg_password" class="wang_form_control" placeholder="至少 6 位字符" required>
+          <div id="wang_pwd_strength" style="font-size:11px;color:var(--wang-text-muted);margin-top:4px;">密码强度：待输入</div>
+          <div class="wang_form_error" id="wang_err_reg_password"></div>
+        </div>
+
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_reg_confirm">确认密码 *</label>
+          <input type="password" id="wang_reg_confirm" class="wang_form_control" placeholder="再次输入密码" required>
+          <div class="wang_form_error" id="wang_err_reg_confirm"></div>
+        </div>
+
+        <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn" style="width:100%;padding:12px;font-size:15px;">
+          <i class="wang_iconfont wang_icon_user_add"></i> 创建账号并登录
+        </button>
+      </form>
+
+      <div style="margin-top:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--wang-text-sub);">
+        <a href="./index.html"><i class="wang_iconfont wang_icon_home"></i> 返回首页</a>
+        <a href="./login.html" style="color:var(--wang-primary);font-weight:700;">已有账号？去登录</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_canvas.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_auth.js"></script>
+</body>
+</html>

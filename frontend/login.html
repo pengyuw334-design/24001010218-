@@ -1,0 +1,63 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>账号登录 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <main class="wang_auth_page">
+    <canvas class="wang_auth_canvas" id="wang_auth_canvas"></canvas>
+
+    <div class="wang_auth_card wang_anim_enter">
+      <div style="text-align:center;margin-bottom:22px;">
+        <a href="./index.html" style="display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">
+          <img src="./images/wang_pixiv_logo.svg" alt="pixiv" width="112" height="46">
+        </a>
+        <p style="font-size:13px;color:var(--wang-text-sub);">让创作变得更有趣 · 账号登录</p>
+      </div>
+
+      <form id="wang_login_form" novalidate>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_login_account">用户名或邮箱</label>
+          <input type="text" id="wang_login_account" class="wang_form_control" placeholder="输入用户名或邮箱（如 hoshino_eri）" required>
+          <div class="wang_form_error" id="wang_err_login_account"></div>
+        </div>
+
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_login_password">登录密码</label>
+          <input type="password" id="wang_login_password" class="wang_form_control" placeholder="请输入至少 6 位密码" required>
+          <div class="wang_form_error" id="wang_err_login_password"></div>
+        </div>
+
+        <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn" style="width:100%;padding:12px;font-size:15px;margin-top:6px;">
+          <i class="wang_iconfont wang_icon_login"></i> 立即登录
+        </button>
+      </form>
+
+      <div style="margin-top:16px;padding:12px;background:#f8fafc;border-radius:12px;border:1px dashed #cbd5e1;font-size:12px;">
+        <div style="font-weight:700;color:var(--wang-text);margin-bottom:6px;">快速体验测试账号：</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="wang_btn wang_btn_outline wang_btn_sm" id="wang_fill_creator_btn">填充画师账号 (hoshino_eri)</button>
+          <button type="button" class="wang_btn wang_btn_ghost wang_btn_sm" id="wang_fill_member_btn">填充普通用户 (mei_viewer)</button>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--wang-text-sub);">
+        <a href="./index.html"><i class="wang_iconfont wang_icon_home"></i> 返回首页</a>
+        <a href="./register.html" style="color:var(--wang-primary);font-weight:700;">还没有账号？立即注册</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_canvas.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_auth.js"></script>
+</body>
+</html>

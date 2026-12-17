@@ -1,0 +1,97 @@
+/* 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen */
+
+@font-face {
+  font-family: "wang_iconfont";
+  src: url("./wang_iconfont.woff2") format("woff2"),
+       url("./wang_iconfont.woff") format("woff"),
+       url("./wang_iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.wang_iconfont {
+  font-family: "wang_iconfont" !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wang_icon_home::before { content: "\ee26"; }
+.wang_icon_home_line::before { content: "\ee2b"; }
+.wang_icon_discover::before { content: "\ebc1"; }
+.wang_icon_discover_line::before { content: "\ebc2"; }
+.wang_icon_ranking::before { content: "\f22e"; }
+.wang_icon_ranking_line::before { content: "\f22f"; }
+.wang_icon_search::before { content: "\f0d1"; }
+.wang_icon_search_fill::before { content: "\f0d0"; }
+.wang_icon_heart::before { content: "\ee0e"; }
+.wang_icon_heart_line::before { content: "\ee0f"; }
+.wang_icon_bookmark::before { content: "\eae4"; }
+.wang_icon_bookmark_line::before { content: "\eae5"; }
+.wang_icon_comment::before { content: "\eb52"; }
+.wang_icon_comment_line::before { content: "\eb53"; }
+.wang_icon_eye::before { content: "\ecb4"; }
+.wang_icon_eye_line::before { content: "\ecb5"; }
+.wang_icon_brush::before { content: "\eb00"; }
+.wang_icon_brush_line::before { content: "\eb01"; }
+.wang_icon_user::before { content: "\f25f"; }
+.wang_icon_user_line::before { content: "\f264"; }
+.wang_icon_user_add::before { content: "\f25d"; }
+.wang_icon_user_follow::before { content: "\f260"; }
+.wang_icon_settings::before { content: "\f0ed"; }
+.wang_icon_settings_line::before { content: "\f0ee"; }
+.wang_icon_fire::before { content: "\ed32"; }
+.wang_icon_fire_line::before { content: "\ed33"; }
+.wang_icon_tag::before { content: "\f022"; }
+.wang_icon_tag_line::before { content: "\f023"; }
+.wang_icon_arrow_up::before { content: "\ea71"; }
+.wang_icon_arrow_left::before { content: "\ea64"; }
+.wang_icon_arrow_right::before { content: "\ea6e"; }
+.wang_icon_shield::before { content: "\f0ff"; }
+.wang_icon_shield_line::before { content: "\f108"; }
+.wang_icon_add::before { content: "\ea12"; }
+.wang_icon_add_circle::before { content: "\ea10"; }
+.wang_icon_image::before { content: "\ee44"; }
+.wang_icon_image_add::before { content: "\ee46"; }
+.wang_icon_star::before { content: "\f186"; }
+.wang_icon_star_line::before { content: "\f18b"; }
+.wang_icon_upload::before { content: "\f24b"; }
+.wang_icon_edit::before { content: "\ec85"; }
+.wang_icon_edit_line::before { content: "\ec86"; }
+.wang_icon_delete::before { content: "\ec29"; }
+.wang_icon_delete_line::before { content: "\ec2a"; }
+.wang_icon_logout::before { content: "\eed9"; }
+.wang_icon_login::before { content: "\eed3"; }
+.wang_icon_dashboard::before { content: "\ec13"; }
+.wang_icon_bar_chart::before { content: "\ea95"; }
+.wang_icon_pie_chart::before { content: "\eff5"; }
+.wang_icon_menu::before { content: "\ef3b"; }
+.wang_icon_close::before { content: "\eb98"; }
+.wang_icon_check::before { content: "\eb7a"; }
+.wang_icon_check_circle::before { content: "\eb80"; }
+.wang_icon_filter::before { content: "\ed26"; }
+.wang_icon_filter_line::before { content: "\ed27"; }
+.wang_icon_history::before { content: "\ee16"; }
+.wang_icon_palette::before { content: "\efc4"; }
+.wang_icon_sparkle::before { content: "\f36c"; }
+.wang_icon_award::before { content: "\ea89"; }
+.wang_icon_zoom::before { content: "\f2da"; }
+.wang_icon_grid::before { content: "\ee8f"; }
+.wang_icon_book::before { content: "\eada"; }
+.wang_icon_film::before { content: "\ed20"; }
+.wang_icon_moon::before { content: "\ef72"; }
+.wang_icon_sun::before { content: "\f1bc"; }
+.wang_icon_refresh::before { content: "\f063"; }
+.wang_icon_team::before { content: "\f1ed"; }
+.wang_icon_folder::before { content: "\ed61"; }
+.wang_icon_lock::before { content: "\eecd"; }
+.wang_icon_lock_line::before { content: "\eece"; }
+.wang_icon_time::before { content: "\f20e"; }
+.wang_icon_download::before { content: "\ec53"; }

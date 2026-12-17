@@ -1,0 +1,114 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-12-14 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 灵感搜图 · DeepSeek 智能语义找图 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <div class="wang_section_header" style="margin-top:4px;">
+          <div>
+            <h1 class="wang_section_title">
+              <i class="wang_iconfont wang_icon_sparkle" style="color:var(--wang-primary);"></i> AI 灵感搜图
+            </h1>
+            <p style="font-size:13px;color:var(--wang-text-muted);margin-top:4px;">
+              接入 DeepSeek 大模型，将自然语言画面描述或参考图视觉色调转化为精准 Pixiv 标签并联动检索作品
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="wang_ai_badge"><i class="wang_iconfont wang_icon_idea"></i> 模型: deepseek-chat</span>
+            <span id="wang_ai_source_badge" class="wang_role_badge">检索源检测中...</span>
+          </div>
+        </div>
+
+        <section class="wang_ai_panel">
+          <div class="wang_tab_bar" style="margin-bottom:16px;">
+            <div class="wang_tabs_list" id="wang_ai_mode_tabs">
+              <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-aimode="text">自然语言语义搜图</button>
+              <button type="button" class="wang_tab_btn" data-wang-aimode="image">参考图特征找图</button>
+            </div>
+            <button type="button" id="wang_ai_toggle_cfg_btn" class="wang_btn wang_btn_ghost wang_btn_sm">高级设置</button>
+          </div>
+
+          <form id="wang_ai_search_form">
+            <!-- 参考图视觉特征提取区域（Tab=image 时显示） -->
+            <div id="wang_ai_image_box" style="display:none;margin-bottom:14px;">
+              <label for="wang_ai_file_input" class="wang_ai_dropzone">
+                <img id="wang_ai_ref_preview" src="./images/artworks/wang_art_19.jpg" alt="参考图预览" class="wang_ai_preview_thumb">
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:14px;font-weight:700;color:var(--wang-text);">
+                    点击上传本地参考插画 / 截图（HTML5 Canvas 本地提取主色调与构图比例）
+                  </div>
+                  <div id="wang_ai_visual_meta" style="font-size:12px;color:var(--wang-text-muted);margin-top:4px;">
+                    尚未选择本地文件，可使用下方示例或点击选择 .jpg / .png 图片
+                  </div>
+                  <div id="wang_ai_palette_list" class="wang_ai_palette_list" style="margin-top:8px;"></div>
+                </div>
+                <input type="file" id="wang_ai_file_input" accept="image/*" style="display:none;">
+              </label>
+            </div>
+
+            <!-- 可选高级配置（留空默认使用 Supabase 服务端托管密钥） -->
+            <div id="wang_ai_cfg_box" style="display:none;margin-bottom:14px;padding:12px 14px;background:var(--wang-surface2);border-radius:8px;border:1px solid var(--wang-border);">
+              <label for="wang_ai_custom_key" style="font-size:12px;font-weight:700;color:var(--wang-text-sub);display:block;margin-bottom:6px;">
+                可选临时 DeepSeek API Key（留空则自动使用 Supabase 服务端私有托管密钥，安全不暴露前端源码）
+              </label>
+              <input type="password" id="wang_ai_custom_key" class="wang_form_control" placeholder="留空即可（或输入 sk-... 临时覆盖测试）">
+            </div>
+
+            <div class="wang_ai_search_row">
+              <input type="text" id="wang_ai_query_input" class="wang_form_control" style="flex:1;min-width:260px;"
+                placeholder="描述你想找的画面、角色特征、配色或氛围，例如：雨夜霓虹灯下撑透明伞的蓝发赛博少女...">
+              <button type="submit" id="wang_ai_submit_btn" class="wang_btn wang_btn_primary wang_trans_btn" style="padding:10px 22px;">
+                <i class="wang_iconfont wang_icon_sparkle"></i> AI 解析并搜图
+              </button>
+            </div>
+          </form>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;">
+            <span style="font-size:12px;font-weight:700;color:var(--wang-text-muted);">试试这样描述：</span>
+            <button type="button" class="wang_chip_link" data-wang-aiex="雨夜霓虹灯下撑透明伞的蓝发赛博少女">雨夜霓虹蓝发少女</button>
+            <button type="button" class="wang_chip_link" data-wang-aiex="星空舞台上唱歌的双马尾初音未来">星空舞台初音未来</button>
+            <button type="button" class="wang_chip_link" data-wang-aiex="夕阳海边开过的治愈系电车水彩风景">夕阳海边治愈电车</button>
+            <button type="button" class="wang_chip_link" data-wang-aiex="月夜樱花树下的红衣古风和服少女">月夜樱花和风少女</button>
+            <button type="button" class="wang_chip_link" data-wang-aiex="白色长发红瞳猫耳哥特风少女立绘">白发红瞳猫耳哥特</button>
+          </div>
+
+          <div id="wang_ai_hist_row" style="display:none;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--wang-border);align-items:center;"></div>
+        </section>
+
+        <!-- DeepSeek 结构化解析结果区 -->
+        <section id="wang_ai_analysis_panel" class="wang_ai_analysis_box" style="display:none;"></section>
+
+        <!-- 搜索结果区 -->
+        <div class="wang_section_header">
+          <h2 class="wang_section_title" id="wang_ai_result_title">
+            <i class="wang_iconfont wang_icon_image"></i> 匹配作品展示
+          </h2>
+          <span id="wang_ai_result_badge" class="wang_role_badge">等待提问</span>
+        </div>
+
+        <div class="wang_artwork_grid" id="wang_ai_results_grid"></div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_ai_search.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>投稿与即兴涂鸦画板 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <div class="wang_section_header" style="margin-top:4px;">
+          <div>
+            <h1 class="wang_section_title"><i class="wang_iconfont wang_icon_brush"></i> 作品投稿发布 & 即兴涂鸦画板</h1>
+            <p style="font-size:13px;color:var(--wang-text-muted);margin-top:4px;">支持选择本地精选作品素材或直接在下方 HTML5 Canvas 涂鸦创作后实时发布到 Supabase</p>
+          </div>
+          <a href="./profile.html" class="wang_btn wang_btn_outline wang_btn_sm">管理我的投稿</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:start;">
+          <!-- 左侧：表单信息 -->
+          <section style="background:#fff;border:1px solid var(--wang-border);border-radius:18px;padding:24px 28px;">
+            <form id="wang_submit_form" novalidate>
+              <div class="wang_form_group">
+                <label class="wang_form_label" for="wang_sub_title">作品标题 *</label>
+                <input type="text" id="wang_sub_title" class="wang_form_control" placeholder="例如：星海铁道下的夏末少女（2~40字）" required>
+                <div class="wang_form_error" id="wang_err_sub_title"></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="wang_form_group">
+                  <label class="wang_form_label" for="wang_sub_category">作品分类</label>
+                  <select id="wang_sub_category" class="wang_form_control">
+                    <option value="插画">插画</option>
+                    <option value="漫画">漫画</option>
+                    <option value="动图">动图</option>
+                    <option value="小说封面">小说封面</option>
+                    <option value="概念设定">概念设定</option>
+                  </select>
+                </div>
+                <div class="wang_form_group">
+                  <label class="wang_form_label" for="wang_sub_style">绘画风格</label>
+                  <select id="wang_sub_style" class="wang_form_control">
+                    <option value="日系厚涂">日系厚涂</option>
+                    <option value="赛博朋克">赛博朋克</option>
+                    <option value="水彩轻透">水彩轻透</option>
+                    <option value="古风国潮">古风国潮</option>
+                    <option value="赛璐璐">赛璐璐</option>
+                    <option value="像素治愈">像素治愈</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div class="wang_form_group">
+                  <label class="wang_form_label" for="wang_sub_tools">创作软件/工具</label>
+                  <input type="text" id="wang_sub_tools" class="wang_form_control" value="Clip Studio Paint EX">
+                </div>
+                <div class="wang_form_group">
+                  <label class="wang_form_label" for="wang_sub_tags">标签（逗号分隔）</label>
+                  <input type="text" id="wang_sub_tags" class="wang_form_control" value="原创,风景,星空">
+                </div>
+              </div>
+
+              <div class="wang_form_group">
+                <label class="wang_form_label" for="wang_sub_preset">快速选用本地画廊作品图（或使用右侧涂鸦画板导出）</label>
+                <select id="wang_sub_preset" class="wang_form_control">
+                  <option value="./images/artworks/wang_art_01.jpg">制服rkgkツインテ少女 (wang_art_01.jpg)</option>
+                  <option value="./images/artworks/wang_art_02.jpg">かいりきベア×Amilige (wang_art_02.jpg)</option>
+                  <option value="./images/artworks/wang_art_03.jpg">日野森雫誕生祭2026 (wang_art_03.jpg)</option>
+                  <option value="./images/artworks/wang_art_13.jpg">竜華キサキ · 苍蓝档案 (wang_art_13.jpg)</option>
+                  <option value="./images/artworks/wang_art_19.jpg">オーセンティック · 初音未来 (wang_art_19.jpg)</option>
+                  <option value="./images/artworks/wang_art_20.jpg">極楽鳥花 · 和风锦绣着物 (wang_art_20.jpg)</option>
+                </select>
+              </div>
+
+              <div class="wang_form_group">
+                <label class="wang_form_label" for="wang_sub_desc">创作说明与灵感描述 *</label>
+                <textarea id="wang_sub_desc" class="wang_form_control" rows="4" placeholder="分享你的配色思路、背景故事或笔刷心得..."></textarea>
+                <div class="wang_form_error" id="wang_err_sub_desc"></div>
+              </div>
+
+              <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn" style="width:100%;padding:12px;">
+                <i class="wang_iconfont wang_icon_upload"></i> 立即发布作品到 Pixiv 画廊
+              </button>
+            </form>
+          </section>
+
+          <!-- 右侧：即兴 Canvas 涂鸦画板与封面预览 -->
+          <section style="display:flex;flex-direction:column;gap:18px;">
+            <div style="background:#fff;border:1px solid var(--wang-border);border-radius:18px;padding:20px 24px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h2 style="font-size:16px;font-weight:800;"><i class="wang_iconfont wang_icon_palette" style="color:var(--wang-primary);"></i> Pixiv Sketch Canvas 涂鸦板</h2>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <input type="color" id="wang_sketch_color" value="#0096fa" title="画笔颜色" style="width:32px;height:28px;border:none;cursor:pointer;">
+                  <select id="wang_sketch_size" class="wang_form_control" style="width:auto;padding:4px 8px;font-size:12px;">
+                    <option value="4">细笔 4px</option>
+                    <option value="8" selected>标准 8px</option>
+                    <option value="16">粗笔 16px</option>
+                  </select>
+                  <button type="button" id="wang_sketch_clear" class="wang_btn wang_btn_ghost wang_btn_sm">清空</button>
+                </div>
+              </div>
+              <canvas id="wang_sketch_canvas" width="520" height="320" style="width:100%;border-radius:12px;border:1px dashed #cbd5e1;cursor:crosshair;"></canvas>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                <span style="font-size:12px;color:var(--wang-text-muted);">在上方画布涂鸦后点击按钮，可将涂鸦直接设为投稿图像</span>
+                <button type="button" id="wang_use_sketch_btn" class="wang_btn wang_btn_outline wang_btn_sm">使用此涂鸦图</button>
+              </div>
+            </div>
+
+            <div style="background:#fff;border:1px solid var(--wang-border);border-radius:18px;padding:20px 24px;">
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">当前投稿封面预览</h3>
+              <img id="wang_sub_preview_img" src="./images/artworks/wang_art_01.jpg" alt="预览" style="width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid var(--wang-border);">
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_canvas.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_submit.js"></script>
+</body>
+</html>

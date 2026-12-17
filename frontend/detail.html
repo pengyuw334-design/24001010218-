@@ -1,0 +1,128 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品详情赏析 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:13px;color:var(--wang-text-muted);">
+            <a href="./index.html" style="color:var(--wang-primary);">首页</a> / <a href="./discover.html" style="color:var(--wang-primary);">插画广场</a> / <span id="wang_detail_crumb">作品详情</span>
+          </div>
+          <a href="./discover.html" class="wang_btn wang_btn_ghost wang_btn_sm"><i class="wang_iconfont wang_icon_arrow_left"></i> 返回列表</a>
+        </div>
+
+        <div class="wang_detail_layout" id="wang_detail_root">
+          <div class="wang_detail_stage">
+            <div class="wang_detail_canvas_wrap" id="wang_detail_img_box" title="点击放大高清原图">
+              <img id="wang_detail_img" src="./images/artworks/wang_art_01.jpg" alt="作品大图">
+              <span style="position:absolute;right:16px;bottom:16px;background:rgba(0,0,0,0.65);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;">
+                <i class="wang_iconfont wang_icon_zoom"></i> 点击查看大图
+              </span>
+            </div>
+
+            <div class="wang_detail_info">
+              <div class="wang_detail_actions_bar">
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <button type="button" class="wang_btn wang_btn_outline wang_trans_btn" id="wang_detail_like_btn">
+                    <i class="wang_iconfont wang_icon_heart_line"></i> 点赞 <span id="wang_detail_likes_cnt">0</span>
+                  </button>
+                  <button type="button" class="wang_btn wang_btn_primary wang_trans_btn" id="wang_detail_bookmark_btn">
+                    <i class="wang_iconfont wang_icon_bookmark_line"></i> 收藏作品 <span id="wang_detail_bm_cnt">0</span>
+                  </button>
+                </div>
+                <div style="display:flex;gap:16px;font-size:13px;color:var(--wang-text-muted);">
+                  <span><i class="wang_iconfont wang_icon_eye"></i> 浏览 <b id="wang_detail_views_cnt">0</b></span>
+                  <span><i class="wang_iconfont wang_icon_comment"></i> 评论 <b id="wang_detail_comments_cnt">0</b></span>
+                </div>
+              </div>
+
+              <h1 class="wang_detail_title" id="wang_detail_title">加载中...</h1>
+              <p class="wang_detail_desc" id="wang_detail_desc"></p>
+
+              <div class="wang_tag_list" id="wang_detail_tags"></div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--wang-text-muted);background:#f8fafc;padding:12px 16px;border-radius:10px;">
+                <span>分类：<b id="wang_detail_cat" style="color:var(--wang-text);">-</b></span>
+                <span>风格：<b id="wang_detail_style" style="color:var(--wang-text);">-</b></span>
+                <span>尺寸：<b id="wang_detail_size" style="color:var(--wang-text);">-</b></span>
+                <span>工具：<b id="wang_detail_tools" style="color:var(--wang-text);">-</b></span>
+                <span>发布时间：<b id="wang_detail_date" style="color:var(--wang-text);">-</b></span>
+              </div>
+
+              <!-- 评论区 -->
+              <section class="wang_comments_section">
+                <h2 style="font-size:17px;font-weight:800;margin-bottom:14px;">
+                  <i class="wang_iconfont wang_icon_comment" style="color:var(--wang-primary);"></i> 作品评论交流
+                </h2>
+                <form id="wang_comment_form" style="margin-bottom:18px;">
+                  <textarea id="wang_comment_input" class="wang_form_control" rows="3" placeholder="发表你的感想与鼓励（至少 2 个字符，需登录后提交）..."></textarea>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                    <span id="wang_comment_error" class="wang_form_error"></span>
+                    <button type="submit" class="wang_btn wang_btn_primary wang_btn_sm wang_trans_btn">发送评论</button>
+                  </div>
+                </form>
+                <div id="wang_comment_list"></div>
+              </section>
+            </div>
+          </div>
+
+          <!-- 右侧画师资料与相关作品 -->
+          <aside>
+            <div class="wang_detail_aside_card" id="wang_detail_author_card">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                <img id="wang_author_avatar" src="./images/avatars/wang_avatar_02.jpg" alt="作者头像" style="width:54px;height:54px;border-radius:50%;object-fit:cover;">
+                <div>
+                  <a id="wang_author_link" href="./creators.html" style="font-size:16px;font-weight:800;display:block;">画师加载中</a>
+                  <span id="wang_author_followers" style="font-size:12px;color:var(--wang-text-muted);">粉丝 0</span>
+                </div>
+              </div>
+              <p id="wang_author_bio" style="font-size:13px;color:var(--wang-text-sub);margin-bottom:14px;"></p>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="wang_btn wang_btn_primary wang_trans_btn" id="wang_detail_follow_btn" style="flex:1;">+ 关注画师</button>
+                <a id="wang_author_works_link" href="./creators.html" class="wang_btn wang_btn_outline" style="flex:1;">TA的主页</a>
+              </div>
+            </div>
+
+            <div class="wang_detail_aside_card">
+              <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;">同分类推荐作品</h3>
+              <div id="wang_related_works_list" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <!-- 原图缩放灯箱模态框 -->
+  <div class="wang_modal_backdrop" id="wang_lightbox_modal">
+    <div style="position:relative;text-align:center;">
+      <img id="wang_lightbox_img" class="wang_lightbox_img" src="" alt="原图预览">
+      <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;">
+        <button type="button" class="wang_btn wang_btn_outline wang_btn_sm" id="wang_zoom_1x">100%</button>
+        <button type="button" class="wang_btn wang_btn_outline wang_btn_sm" id="wang_zoom_15x">135%</button>
+        <button type="button" class="wang_btn wang_btn_primary wang_btn_sm" id="wang_lightbox_close">关闭预览</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_detail.js"></script>
+</body>
+</html>

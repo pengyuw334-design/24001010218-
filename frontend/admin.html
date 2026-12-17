@@ -1,0 +1,148 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理控制台 · 仪表盘与多实体 CRUD | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <!-- 未登录访问拦截视图 -->
+  <div id="wang_admin_guard" style="display:none;min-height:100vh;align-items:center;justify-content:center;background:#0f172a;padding:30px;">
+    <div style="background:#fff;border-radius:20px;padding:38px 42px;max-width:520px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+      <div style="width:68px;height:68px;border-radius:50%;background:#fee2e2;color:#dc2626;display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px;">
+        <i class="wang_iconfont wang_icon_lock"></i>
+      </div>
+      <h1 style="font-size:22px;font-weight:800;margin-bottom:8px;">401 / 403 管理访问已被拦截</h1>
+      <p id="wang_guard_reason" style="font-size:14px;color:var(--wang-text-sub);margin-bottom:22px;">
+        检测到当前未登录管理员账号。后台管理页面与所有数据库管理接口（RPC / RLS）已自动拦截未授权访问。
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;">
+        <a href="./admin_login.html" class="wang_btn wang_btn_primary">前往管理员登录 / 注册</a>
+        <a href="./index.html" class="wang_btn wang_btn_outline">返回前台首页</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理员工作台主体 -->
+  <div class="wang_admin_shell" id="wang_admin_workspace" style="display:none;">
+    <aside class="wang_admin_sidebar">
+      <div style="display:flex;align-items:center;gap:10px;padding:6px 8px 18px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:14px;">
+        <span class="wang_brand_mark" style="width:32px;height:32px;font-size:18px;">p</span>
+        <div>
+          <div style="font-size:16px;font-weight:800;color:#fff;">pixiv 管理后台</div>
+          <div style="font-size:11px;color:#94a3b8;">王鹏宇 · 24001010218</div>
+        </div>
+      </div>
+
+      <button type="button" class="wang_admin_nav_btn wang_admin_nav_active" data-wang-panel="dashboard">
+        <i class="wang_iconfont wang_icon_dashboard"></i> 数据仪表盘
+      </button>
+      <button type="button" class="wang_admin_nav_btn" data-wang-panel="artworks">
+        <i class="wang_iconfont wang_icon_image"></i> 作品管理 (CRUD)
+      </button>
+      <button type="button" class="wang_admin_nav_btn" data-wang-panel="users">
+        <i class="wang_iconfont wang_icon_team"></i> 画师用户管理 (CRUD)
+      </button>
+      <button type="button" class="wang_admin_nav_btn" data-wang-panel="comments">
+        <i class="wang_iconfont wang_icon_comment"></i> 评论审核管理 (CRUD)
+      </button>
+      <button type="button" class="wang_admin_nav_btn" data-wang-panel="tags">
+        <i class="wang_iconfont wang_icon_tag"></i> 标签专题管理 (CRUD)
+      </button>
+
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:8px;">
+        <div id="wang_admin_who" style="font-size:12px;color:#cbd5e1;padding:4px 8px;">管理员</div>
+        <a href="./index.html" class="wang_admin_nav_btn"><i class="wang_iconfont wang_icon_home"></i> 返回前台首页</a>
+        <button type="button" class="wang_admin_nav_btn" id="wang_admin_logout_btn" style="color:#fda4af;">
+          <i class="wang_iconfont wang_icon_logout"></i> 退出登录
+        </button>
+      </div>
+    </aside>
+
+    <main class="wang_admin_main">
+      <!-- 1. 仪表盘视图 -->
+      <section id="wang_panel_dashboard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <div>
+            <h1 style="font-size:22px;font-weight:800;">社区运营数据仪表盘</h1>
+            <p style="font-size:13px;color:var(--wang-text-muted);">实时聚合 Supabase 业务表统计指标与 ECharts 可视化分析</p>
+          </div>
+          <button type="button" id="wang_refresh_dash_btn" class="wang_btn wang_btn_outline wang_btn_sm">
+            <i class="wang_iconfont wang_icon_refresh"></i> 刷新统计
+          </button>
+        </div>
+
+        <div class="wang_kpi_grid" id="wang_kpi_grid"></div>
+
+        <div class="wang_charts_grid">
+          <div class="wang_chart_box">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">作品分类占比分析</h3>
+            <div id="wang_chart_categories" style="width:100%;height:300px;"></div>
+          </div>
+          <div class="wang_chart_box">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">热门创作标签热度 TOP 8</h3>
+            <div id="wang_chart_tags" style="width:100%;height:300px;"></div>
+          </div>
+        </div>
+
+        <div class="wang_chart_box">
+          <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">高人气作品浏览与点赞对比</h3>
+          <div id="wang_chart_artworks" style="width:100%;height:320px;"></div>
+        </div>
+      </section>
+
+      <!-- 2. 实体 CRUD 管理统一面板 -->
+      <section id="wang_panel_crud" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+          <div>
+            <h1 id="wang_crud_title" style="font-size:22px;font-weight:800;">数据管理</h1>
+            <p id="wang_crud_subtitle" style="font-size:13px;color:var(--wang-text-muted);">支持搜索过滤、分页浏览、详情查看与增删改操作</p>
+          </div>
+          <button type="button" id="wang_crud_add_btn" class="wang_btn wang_btn_primary">
+            <i class="wang_iconfont wang_icon_add"></i> 新增记录
+          </button>
+        </div>
+
+        <div class="wang_filter_panel">
+          <input type="text" id="wang_crud_search" class="wang_form_control" placeholder="输入关键词搜索..." style="width:260px;">
+          <select id="wang_crud_filter" class="wang_form_control" style="width:170px;"></select>
+          <button type="button" id="wang_crud_search_btn" class="wang_btn wang_btn_primary wang_btn_sm">搜索</button>
+          <button type="button" id="wang_crud_reset_btn" class="wang_btn wang_btn_ghost wang_btn_sm">重置</button>
+          <span id="wang_crud_total_badge" class="wang_role_badge" style="margin-left:auto;">共 0 条</span>
+        </div>
+
+        <div class="wang_table_card">
+          <table class="wang_table">
+            <thead id="wang_crud_thead"></thead>
+            <tbody id="wang_crud_tbody"></tbody>
+          </table>
+          <div class="wang_pagination" id="wang_crud_pagination"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 通用新增 / 编辑 / 详情模态框 -->
+  <div class="wang_modal_backdrop" id="wang_crud_modal">
+    <div class="wang_modal_box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 id="wang_modal_title" style="font-size:18px;font-weight:800;">表单操作</h2>
+        <button type="button" id="wang_modal_close_btn" style="border:none;background:none;font-size:20px;cursor:pointer;">
+          <i class="wang_iconfont wang_icon_close"></i>
+        </button>
+      </div>
+      <div id="wang_modal_body"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_echarts.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_admin.js"></script>
+</body>
+</html>

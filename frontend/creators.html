@@ -1,0 +1,46 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>画师广场与创作者主页 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <!-- 如果 URL 携带 ?uid= 则展示该画师个人主页横幅与作品集 -->
+        <section id="wang_creator_spotlight" style="display:none;margin-bottom:28px;"></section>
+
+        <div class="wang_section_header" style="margin-top:4px;">
+          <div>
+            <h1 class="wang_section_title"><i class="wang_iconfont wang_icon_team"></i> 人气画师与创作者广场</h1>
+            <p style="font-size:13px;color:var(--wang-text-muted);margin-top:4px;">点击任意画师卡片查看全部作品，或一键关注你喜爱的创作者</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input type="text" id="wang_creator_filter_input" class="wang_form_control" placeholder="筛选画师昵称或城市..." style="width:240px;">
+            <a href="./creators.html" class="wang_btn wang_btn_ghost wang_btn_sm" id="wang_creator_all_btn" style="display:none;">返回全部画师</a>
+          </div>
+        </div>
+
+        <div class="wang_creators_grid" id="wang_creators_directory"></div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_creators.js"></script>
+</body>
+</html>

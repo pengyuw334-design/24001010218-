@@ -1,0 +1,92 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-12-03 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixiv 镜像源实时访问频道 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app_shell">
+    <div id="wang_sidebar_mount"></div>
+    <div class="wang_main_wrapper">
+      <div id="wang_topbar_mount"></div>
+
+      <main class="wang_container">
+        <!-- 镜像节点控制面板 -->
+        <section style="background:linear-gradient(120deg,#0369a1 0%,#0096fa 60%,#38bdf8 100%);border-radius:14px;padding:24px 28px;color:#fff;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+            <div>
+              <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.2);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;">
+                <span class="wang_mirror_dot"></span> Supabase Edge 代理 + Pixiv 图片镜像源（全年龄安全过滤）
+              </div>
+              <h1 style="font-size:24px;font-weight:800;">Pixiv 实时镜像访问站</h1>
+              <p style="font-size:13px;opacity:0.9;margin-top:4px;">通过 <code>wang-pixiv-mirror</code> 云端网关与 <code>i.pixiv.re / i.pixiv.nl</code> 图片反代，实时浏览 Pixiv 官方排行榜、搜索标签与作品 PID。</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.16);padding:10px 14px;border-radius:12px;">
+              <label for="wang_mirror_host_sel" style="font-size:12px;font-weight:700;">图片反代节点：</label>
+              <select id="wang_mirror_host_sel" class="wang_form_control" style="width:auto;padding:5px 10px;font-size:12px;background:#fff;">
+                <option value="i.pixiv.re">i.pixiv.re（主镜像）</option>
+                <option value="i.pixiv.nl">i.pixiv.nl（备用镜像）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PID 直达与实时关键词检索 -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
+            <form id="wang_mirror_search_form" style="display:flex;gap:8px;background:rgba(255,255,255,0.95);padding:6px;border-radius:10px;">
+              <input type="text" id="wang_mirror_kw_input" class="wang_search_input" style="padding:0 10px;" placeholder="实时检索 Pixiv 标签/关键词（如：夜桜 / 風景 / 初音ミク）">
+              <button type="submit" class="wang_btn wang_btn_primary wang_btn_sm">搜索镜像</button>
+            </form>
+            <form id="wang_mirror_pid_form" style="display:flex;gap:8px;background:rgba(255,255,255,0.95);padding:6px;border-radius:10px;">
+              <input type="number" id="wang_mirror_pid_input" class="wang_search_input" style="padding:0 10px;" placeholder="输入 Pixiv 作品 PID 直达（例如：152689964）">
+              <button type="submit" class="wang_btn wang_btn_pink wang_btn_sm">PID 直达</button>
+            </form>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
+            <span style="font-size:12px;opacity:0.9;">热门安全热词：</span>
+            <button type="button" class="wang_chip_link" data-wang-mq="オリジナル">#原创 (オリジナル)</button>
+            <button type="button" class="wang_chip_link" data-wang-mq="風景">#风景 (風景)</button>
+            <button type="button" class="wang_chip_link" data-wang-mq="夜桜">#夜樱 (夜桜)</button>
+            <button type="button" class="wang_chip_link" data-wang-mq="初音ミク">#初音未来</button>
+            <button type="button" class="wang_chip_link" data-wang-mq="サイバーパンク">#赛博朋克</button>
+            <button type="button" class="wang_chip_link" data-wang-mpid="152689964">示例 PID: 152689964</button>
+          </div>
+        </section>
+
+        <!-- 实时模式选项卡 -->
+        <div class="wang_tab_bar">
+          <div class="wang_tabs_list" id="wang_mirror_tabs">
+            <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-mmode="daily">Pixiv 今日排行榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mmode="weekly">Pixiv 本周排行榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mmode="monthly">Pixiv 本月排行榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mmode="rookie">Pixiv 新人排行榜</button>
+            <button type="button" class="wang_tab_btn" data-wang-mmode="search">关键词实时检索</button>
+          </div>
+          <span id="wang_mirror_status_badge" class="wang_role_badge">等待请求...</span>
+        </div>
+
+        <div class="wang_artwork_grid" id="wang_mirror_grid"></div>
+
+        <div class="wang_pagination" id="wang_mirror_pager">
+          <button type="button" class="wang_page_btn" id="wang_mirror_prev_btn">上一页</button>
+          <span style="font-size:13px;font-weight:700;padding:0 10px;">第 <span id="wang_mirror_page_num">1</span> 页</span>
+          <button type="button" class="wang_page_btn" id="wang_mirror_next_btn">下一页</button>
+        </div>
+      </main>
+
+      <div id="wang_footer_mount"></div>
+    </div>
+  </div>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_icons.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_mirror.js"></script>
+</body>
+</html>

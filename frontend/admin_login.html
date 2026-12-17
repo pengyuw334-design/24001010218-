@@ -1,0 +1,98 @@
+<!-- 姓名：【王鹏宇】 | 学号：【24001010218】 | 时间：2026-11-30 | 大模型：Gemini 4 Hydrogen -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理系统 · 管理员登录与注册 | pixiv</title>
+  <link rel="stylesheet" href="./fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="./css/wang_animations.css">
+  <link rel="stylesheet" href="./css/wang_style.css">
+</head>
+<body>
+  <main class="wang_auth_page" style="background:linear-gradient(135deg,#0b1120 0%,#172554 55%,#0f172a 100%);">
+    <canvas class="wang_auth_canvas" id="wang_admin_auth_canvas"></canvas>
+
+    <div class="wang_auth_card wang_anim_enter" style="width:460px;">
+      <div style="text-align:center;margin-bottom:18px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#fef3c7;color:#b45309;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;">
+          <i class="wang_iconfont wang_icon_shield"></i> 管理后台安全网关
+        </div>
+        <h1 style="font-size:22px;font-weight:800;color:var(--wang-text);">pixiv 后台管理认证中心</h1>
+        <p style="font-size:12px;color:var(--wang-text-muted);margin-top:4px;">未登录管理员会话访问后台接口将被 Supabase 严格拦截</p>
+      </div>
+
+      <div class="wang_tab_bar" style="margin-bottom:18px;">
+        <div class="wang_tabs_list" style="width:100%;justify-content:center;" id="wang_admin_auth_tabs">
+          <button type="button" class="wang_tab_btn wang_tab_btn_active" data-wang-atab="login">管理员登录</button>
+          <button type="button" class="wang_tab_btn" data-wang-atab="register">管理员注册</button>
+        </div>
+      </div>
+
+      <!-- 管理员登录表单 -->
+      <form id="wang_admin_login_form" novalidate>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_adm_account">管理员账号 / 邮箱</label>
+          <input type="text" id="wang_adm_account" class="wang_form_control" placeholder="请输入管理员账号（如 admin_wang）">
+          <div class="wang_form_error" id="wang_err_adm_account"></div>
+        </div>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_adm_password">管理员密码</label>
+          <input type="password" id="wang_adm_password" class="wang_form_control" placeholder="请输入密码">
+          <div class="wang_form_error" id="wang_err_adm_password"></div>
+        </div>
+        <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn" style="width:100%;padding:12px;">
+          <i class="wang_iconfont wang_icon_shield"></i> 登录后台管理系统
+        </button>
+
+        <div style="margin-top:14px;padding:12px;background:#f8fafc;border-radius:10px;border:1px dashed #cbd5e1;font-size:12px;">
+          <div style="font-weight:700;margin-bottom:6px;">内置测试管理员账号：</div>
+          <div style="color:var(--wang-text-sub);margin-bottom:8px;">账号：<code>admin_wang</code> ｜ 密码：<code>Wang123456!</code></div>
+          <button type="button" id="wang_fill_admin_btn" class="wang_btn wang_btn_outline wang_btn_sm">一键填充测试管理员</button>
+        </div>
+      </form>
+
+      <!-- 管理员注册表单 -->
+      <form id="wang_admin_register_form" style="display:none;" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="wang_form_group">
+            <label class="wang_form_label" for="wang_adm_reg_user">用户名</label>
+            <input type="text" id="wang_adm_reg_user" class="wang_form_control" placeholder="3~20位字符">
+          </div>
+          <div class="wang_form_group">
+            <label class="wang_form_label" for="wang_adm_reg_nick">管理员昵称</label>
+            <input type="text" id="wang_adm_reg_nick" class="wang_form_control" placeholder="如：王鹏宇助教">
+          </div>
+        </div>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_adm_reg_email">电子邮箱</label>
+          <input type="email" id="wang_adm_reg_email" class="wang_form_control" placeholder="admin2@wangpixiv.cn">
+        </div>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_adm_reg_pwd">设置密码</label>
+          <input type="password" id="wang_adm_reg_pwd" class="wang_form_control" placeholder="至少 6 位">
+        </div>
+        <div class="wang_form_group">
+          <label class="wang_form_label" for="wang_adm_reg_invite">管理员邀请码（测试码：PIXIV2026）</label>
+          <input type="text" id="wang_adm_reg_invite" class="wang_form_control" value="PIXIV2026">
+        </div>
+        <div class="wang_form_error" id="wang_err_adm_reg"></div>
+        <button type="submit" class="wang_btn wang_btn_primary wang_trans_btn" style="width:100%;padding:12px;">
+          <i class="wang_iconfont wang_icon_user_add"></i> 注册管理员并进入后台
+        </button>
+      </form>
+
+      <div style="margin-top:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--wang-text-sub);">
+        <a href="./index.html"><i class="wang_iconfont wang_icon_home"></i> 返回前台首页</a>
+        <a href="./admin.html" style="color:var(--wang-primary);">直接访问后台（测试拦截）</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/wang_supabase.min.js"></script>
+  <script src="./js/wang_supabase.js"></script>
+  <script src="./js/wang_canvas.js"></script>
+  <script src="./js/wang_common.js"></script>
+  <script src="./js/wang_admin_auth.js"></script>
+</body>
+</html>
