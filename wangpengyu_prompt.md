@@ -32,3 +32,5 @@
 - **2026-12-14 13:51:21** | 新功能要符合网站风格 | **Gemini 4 Hydrogen**
 
 - **2026-12-17 13:15:15** | https://github.com/pengyuw334-design/24001010218- 帮我上传到github上 | **Gemini 4 Hydrogen**
+
+- **2026-12-17 13:20:27** | 不要演示视频 | **Gemini 4 Hydrogen**
